@@ -162,7 +162,7 @@ function renderHistory() {
 /* ---- mapa ---- */
 async function initMap() {
   const geo = await getJSON("rondonia_municipios.geojson");
-  map = L.map("map", { zoomControl: true, attributionControl: true }).setView([-10.9, -62.8], 6);
+  map = L.map("map", { zoomSnap: 0.25, zoomControl: true, attributionControl: true }).setView([-10.9, -62.8], 6);
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
     maxZoom: 13, attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap · IBGE · CAMS · INPE",
   }).addTo(map);
