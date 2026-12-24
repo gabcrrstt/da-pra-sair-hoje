@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dá pra sair hoje? · Ar e fumaça em Rondônia</title>
+<meta name="description" content="Qualidade do ar (PM2,5) e focos de calor para os 52 municípios de Rondônia, com a resposta em linguagem simples: dá pra sair hoje?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dá pra sair hoje? · Ar e fumaça em Rondônia">
+<meta property="og:description" content="Qualidade do ar e fumaça nos 52 municípios de Rondônia, com dicas para todos e para grupos sensíveis. Atualizado a cada 3 horas.">
+<meta property="og:image" content="https://gabcrrstt.github.io/da-pra-sair-hoje/cover.png">
+<meta property="og:url" content="https://gabcrrstt.github.io/da-pra-sair-hoje/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dá pra sair hoje? · Ar e fumaça em Rondônia">
+<meta name="twitter:description" content="Qualidade do ar e fumaça nos 52 municípios de Rondônia, atualizado a cada 3 horas.">
+<meta name="twitter:image" content="https://gabcrrstt.github.io/da-pra-sair-hoje/cover.png">
+<meta name="theme-color" content="#070b16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">dá pra sair <span>hoje?</span></div>
+    <a class="related" href="https://gabcrrstt.github.io/alerta-queimadas/">Projeto relacionado: Alerta de Queimadas →</a>
+  </header>
+
+  <div class="picker">
+    <label for="city">Município</label>
+    <select id="city" aria-label="Escolha o município"></select>
+  </div>
+
+  <main>
+    <section class="card verdict" id="verdict" aria-live="polite">
+      <div class="q">Dá pra sair hoje?</div>
+      <div class="answer" id="answer">Carregando…</div>
+      <p class="where" id="where"></p>
+      <span class="pill" id="pill" hidden><i></i><span></span></span>
+      <div class="stats" id="stats"></div>
+      <div class="advice" id="advice"></div>
+      <div class="smoke" id="smoke" hidden></div>
+      <p class="upd" id="upd"></p>
+      <div class="stale" id="stale"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-fc">
+      <h2 id="h-fc">Próximos dias</h2>
+      <p class="sub">Média de 24 h de PM2,5 prevista pelo modelo, e as barras por hora (hora de Rondônia).</p>
+      <div class="days" id="days"></div>
+      <div class="chart" id="hourly"></div>
+      <p class="note">As cores das barras horárias usam as mesmas faixas, mas o padrão legal vale para a média de 24 h. Tracejado: 15 e 25 µg/m³.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-map">
+      <h2 id="h-map">Mapa de Rondônia hoje</h2>
+      <p class="sub">Cor = nível de hoje em cada município. Toque num município para ver os dados dele.</p>
+      <div id="map" role="img" aria-label="Mapa de Rondônia colorido pelo nível de qualidade do ar de hoje"></div>
+      <div class="leg" id="legend"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-hist">
+      <h2 id="h-hist">Histórico recente</h2>
+      <p class="sub">Média diária de PM2,5 nos últimos dias completos.</p>
+      <div class="chart" id="history"></div>
+      <p class="note" id="histnote"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-met">
+      <h2 id="h-met">Como classificamos</h2>
+      <p class="sub">Usamos a <b>Resolução CONAMA nº 506/2024</b>, que revogou a 491/2018 e está em vigor. Para o PM2,5 em 24 h ela define cinco padrões (PI-1 60, PI-2 50, PI-3 37, PI-4 25 e PF 15 µg/m³). O PI-2 vale desde 1/1/2025 e o PF é igual à diretriz da OMS 2021. Os cinco níveis abaixo são uma leitura simplificada dessas faixas, não o IQAr oficial.</p>
+      <div class="tablewrap"><table id="levels"></table></div>
+      <p class="note">A OMS 2021 recomenda no máximo 15 µg/m³ (média de 24 h) e tem metas intermediárias de 75, 50, 37,5 e 25 µg/m³. O site mostra também onde o dia cai em relação a elas.</p>
+    </section>
+
+    <section class="card disclaimer" aria-labelledby="h-disc">
+      <h2 id="h-disc">Aviso de saúde</h2>
+      <p>Isto é informação geral, baseada em <b>modelo de computador</b> (CAMS) e em detecção por satélite. Não substitui orientação médica, nem estações de medição oficiais. O modelo pode errar, principalmente perto de queimadas locais. Se você tem asma, doença cardíaca ou pulmonar, está grávida, ou cuida de crianças ou idosos, siga o plano do seu médico. Em caso de falta de ar, chiado, dor no peito ou tontura, procure atendimento.</p>
+      <ul class="links">
+        <li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/q/queimadas">Ministério da Saúde: queimadas</a></li>
+        <li><a href="https://www.who.int/publications/i/item/9789240034228">OMS: diretrizes de qualidade do ar 2021</a></li>
+        <li><a href="https://www.gov.br/mma/pt-br/assuntos/meio-ambiente-urbano-recursos-hidricos-qualidade-ambiental/qualidade-do-ar/padroes-de-qualidade-do-ar">MMA: padrões de qualidade do ar</a></li>
+        <li><a href="https://conama.mma.gov.br/index.php?id=756&option=com_sisconama&view=atonormativo">Resolução CONAMA 506/2024</a></li>
+        <li><a href="https://www.airnow.gov/air-quality-and-health/">AirNow (EUA): ar e saúde, em inglês</a></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-src">
+      <h2 id="h-src">Fontes</h2>
+      <ul class="links">
+        <li><a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo Air Quality API</a>: dados do CAMS (Copernicus Atmosphere Monitoring Service), licença CC BY 4.0. PM2,5 e PM10 por hora, modelo global de resolução grosseira (cerca de 40 km), que não enxerga fumaça de focos pequenos.</li>
+        <li><a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/">INPE / BDQueimadas</a>: focos de calor ativos das últimas 24 h, contados num raio de <span id="radius">50</span> km do município.</li>
+        <li><a href="https://servicodados.ibge.gov.br/api/docs">IBGE</a>: lista de municípios e contornos. Coordenadas das sedes: <a href="https://www.wikidata.org/">Wikidata</a> (CC0).</li>
+        <li>Mapa base: Esri Dark Gray Canvas. Código: <a href="https://github.com/gabcrrstt/da-pra-sair-hoje">gabcrrstt/da-pra-sair-hoje</a>.</li>
+      </ul>
+      <p class="note">Foco de calor é a detecção de calor por satélite, não confirma incêndio nem mede fumaça. O número de focos não entra no nível, só no aviso de fumaça.</p>
+    </section>
+  </main>
+
+  <footer>
+    Projeto de <a href="https://gabcrrstt.github.io/">Gabrielly Cristine</a>, Porto Velho · MIT ·
+    Veja também o <a href="https://gabcrrstt.github.io/alerta-queimadas/">Alerta de Queimadas</a>.
+  </footer>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>

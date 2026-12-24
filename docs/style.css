@@ -1,0 +1,83 @@
+:root{--bg:#070b16;--bg2:#0b1120;--panel:#0f1630;--panel2:#131c3b;--ink:#eef2ff;--muted:#a7b2d4;--faint:#7785ad;
+--teal:#2dd4bf;--violet:#a78bfa;--coral:#fb8c7a;--amber:#f5c069;--line:rgba(167,178,212,.16);--lv:#2dd4bf}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(900px 480px at 10% -10%,#16254a 0,transparent 60%),var(--bg);color:var(--ink);
+font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 40px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 0 4px}
+.brand{font:700 18px "Sora";letter-spacing:-.01em}
+.brand span{color:var(--teal)}
+.related{font-size:14px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.related:hover{color:var(--teal);border-color:var(--teal)}
+.picker{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.picker label{font:600 12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+select{width:100%;appearance:none;background:var(--panel) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' fill='none' stroke='%23a7b2d4' stroke-width='2'/></svg>") no-repeat right 16px center;
+color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 44px 14px 16px;font:600 17px "Sora"}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0}
+.card h2{font-size:20px;margin-bottom:4px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+/* verdict */
+.verdict{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--lv) 55%,transparent);
+background:radial-gradient(520px 260px at 100% 0,color-mix(in srgb,var(--lv) 24%,transparent),transparent 70%),linear-gradient(165deg,var(--panel2),var(--panel))}
+.q{font:600 13px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.answer{font:800 clamp(34px,9vw,60px)/1.05 "Sora";letter-spacing:-.025em;margin:8px 0 6px;color:var(--lv)}
+.where{color:var(--muted);margin:0 0 16px}
+.pill{display:inline-flex;align-items:center;gap:8px;font:700 14px "Sora";padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--lv) 18%,transparent);color:var(--lv)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--lv)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.stats div{background:rgba(7,11,22,.5);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font:700 22px "Sora"}
+.stats span{color:var(--muted);font-size:13px}
+.advice{display:grid;gap:12px;margin-top:6px}
+.advice div{border-left:3px solid var(--lv);padding:2px 0 2px 12px}
+.advice h3{font:700 13px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.advice p{margin:0}
+.smoke{margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(251,140,122,.08);border:1px solid rgba(251,140,122,.3);color:var(--muted);font-size:14.5px}
+.smoke b{color:var(--coral)}
+.upd{color:var(--faint);font-size:13px;margin:14px 0 0}
+.stale{display:none;margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--amber);color:var(--amber);font-size:14px}
+/* days */
+.days{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.day{background:rgba(7,11,22,.5);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:10px 12px}
+.day h3{font:600 12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.day b{display:block;font:700 22px "Sora";margin:4px 0 0}
+.day .nm{color:var(--c);font:700 14px "Sora"}
+.day small{color:var(--faint);display:block;font-size:12.5px}
+.chart{position:relative;margin-top:14px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{fill:var(--faint);font:10px "JetBrains Mono",monospace}
+.chart .ref{stroke:var(--faint);stroke-dasharray:3 4;stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:#0b1120f2;border:1px solid var(--line);border-radius:10px;padding:6px 9px;font:12px "JetBrains Mono",monospace;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .1s;z-index:5}
+.tip.on{opacity:1}
+.note{color:var(--faint);font-size:13.5px;margin:10px 0 0}
+/* map */
+#map{height:420px;border-radius:16px;border:1px solid var(--line);background:#0b1120}
+.leaflet-container{font:13px "IBM Plex Sans",sans-serif}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0b1120;color:var(--ink);border:1px solid var(--line)}
+.leaflet-tooltip{background:#0b1120;color:var(--ink);border:1px solid var(--line)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;color:var(--muted);font-size:13.5px;align-items:center}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.leg label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+/* method */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--faint);font:600 11.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+td i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.tablewrap{overflow-x:auto}
+.disclaimer{border-color:rgba(245,192,105,.4);background:rgba(245,192,105,.06)}
+ul.links{padding-left:20px;margin:8px 0}
+ul.links li{margin:4px 0}
+footer{color:var(--faint);font-size:14px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+@media(min-width:720px){
+.wrap{padding:0 22px 56px}
+.picker{flex-direction:row;align-items:center;gap:14px}.picker select{max-width:340px}
+.stats{grid-template-columns:repeat(4,1fr)}
+.days{grid-template-columns:repeat(4,1fr)}
+.advice{grid-template-columns:1fr 1fr}
+#map{height:520px}
+.card{padding:26px}
+}
